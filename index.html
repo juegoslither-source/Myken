@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keni Mi Cielo </title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  overflow:hidden;
+  font-family:'Segoe UI', cursive;
+  background: linear-gradient(180deg,#ffe6f5 0%, #ff99cc 40%, #ff4d88 100%);
+}
+
+/* CIELO SUAVE */
+body::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at 50% 20%, #ffffff66, transparent 60%);
+  pointer-events:none;
+}
+
+/* TITULO */
+h1{
+  position:absolute;
+  top:15px;
+  width:100%;
+  text-align:center;
+  font-size:2.2em;
+  color:white;
+  letter-spacing:2px;
+  text-shadow:0 0 20px #ff2e63;
+  z-index:10;
+}
+
+/* ÁRBOL */
+.tree{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:320px;
+  height:420px;
+}
+
+.trunk{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:55px;
+  height:240px;
+  background:#5c2b1e;
+  border-radius:30px;
+}
+
+/* COPA MÁS ORGÁNICA */
+.leaves{
+  position:absolute;
+  bottom:200px;
+  left:50%;
+  transform:translateX(-50%);
+  width:320px;
+  height:260px;
+}
+
+.leaf-layer{
+  position:absolute;
+  background:radial-gradient(circle,#ffc1e3,#ff69b4);
+  border-radius:60% 40% 55% 45%;
+  animation:sway 6s infinite ease-in-out alternate;
+}
+
+.layer1{ width:240px; height:220px; left:40px; top:0;}
+.layer2{ width:280px; height:200px; left:10px; top:60px;}
+.layer3{ width:220px; height:180px; left:70px; top:40px;}
+
+@keyframes sway{
+  from{transform:rotate(-2deg);}
+  to{transform:rotate(2deg);}
+}
+
+/* PÉTALOS */
+.falling-leaf{
+  position:absolute;
+  width:16px;
+  height:16px;
+  background: radial-gradient(circle,#ff9ad5,#ff4da6);
+  border-radius:50% 50% 50% 0;
+  transform:rotate(45deg);
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+/* BURBUJAS */
+.bubble{
+  position:absolute;
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #ffffffcc, #ff99ccaa);
+  box-shadow:0 0 25px #ffb6d9;
+  cursor:pointer;
+}
+
+@keyframes floatDown{
+  from{ transform:translateY(0); }
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+/* EXPLOSION */
+.explosion{
+  position:absolute;
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:radial-gradient(circle,red,#ff4d4d);
+  animation:explode 0.4s forwards;
+}
+
+@keyframes explode{
+  to{
+    transform:scale(2.5);
+    opacity:0;
+  }
+}
+
+/* FRASE GRANDE */
+.phrase{
+  position:absolute;
+  width:90%;
+  left:5%;
+  top:50%;
+  text-align:center;
+  font-style:italic;
+  font-size:clamp(20px,5vw,28px);
+  font-weight:bold;
+  text-shadow:0 0 15px #fff, 0 0 25px #ff4da6;
+  animation:fade 3.5s forwards;
+  z-index:20;
+}
+
+@keyframes fade{
+  0%{opacity:0; transform:scale(0.8);}
+  20%{opacity:1;}
+  80%{opacity:1;}
+  100%{opacity:0; transform:scale(1.1);}
+}
+
+/* IMAGEN */
+.pop-image{
+  position:absolute;
+  width:200px;
+  left:50%;
+  transform:translateX(-50%);
+  top:25%;
+  animation:fade 3.5s forwards;
+  z-index:15;
+  border-radius:15px;
+  box-shadow:0 0 25px #ff4da6;
+}
+</style>
+</head>
+
+<body>
+
+<h1>keni mi cielo</h1>
+
+<div class="tree">
+  <div class="trunk"></div>
+  <div class="leaves">
+    <div class="leaf-layer layer1"></div>
+    <div class="leaf-layer layer2"></div>
+    <div class="leaf-layer layer3"></div>
+  </div>
+</div>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="musica.m4a" type="audio/mp4">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+document.addEventListener("click",()=>{
+  document.getElementById("bgMusic").play();
+},{once:true});
+
+/* FRASES */
+const phrases=[
+"No sé qué hechizo tienes, pero con solo mirarte, todo dentro de mí se enciende.",
+"Tu piel tiene algo que despierta cada parte de mí, como si solo tú supieras cómo hacerlo.",
+"Eres la razón por la que mi cuerpo y mi mente nunca se ponen de acuerdo: uno te desea, el otro te piensa.",
+"No hay distancia ni tiempo que puedan apagar lo que tú provocas en mí.",
+"Desde que te conocí, sonrío sin razón y amo sin miedo.",
+"Eres mi calma en los días difíciles y mi alegría en los días buenos.",
+"Si pudiera elegir de nuevo, te volvería a elegir a ti, una y mil veces.",
+"No necesito promesas eternas, solo seguir construyendo contigo día a día.",
+"No sé qué es la suerte, pero seguro se parece a tenerte conmigo.",
+"La luna puede iluminar el cielo, pero tú iluminas mi vida entera."
+];
+
+/* IMÁGENES CORRECTAS */
+const images=[
+"imagenes/imagen1.jpeg",
+"imagenes/imagen2.jpeg",
+"imagenes/imagen3.jpeg",
+"imagenes/imagen4.jpeg",
+"imagenes/imagen5.jpeg",
+"imagenes/imagen6.jpeg",
+"imagenes/imagen7.jpeg",
+"imagenes/imagen8.jpeg",
+"imagenes/imagen9.jpeg"
+];
+
+/* PÉTALOS */
+function createLeaf(){
+  const leaf=document.createElement("div");
+  leaf.className="falling-leaf";
+  leaf.style.left=Math.random()*window.innerWidth+"px";
+  leaf.style.top="-20px";
+  leaf.style.animationDuration=(5+Math.random()*3)+"s";
+  document.body.appendChild(leaf);
+  setTimeout(()=>leaf.remove(),8000);
+}
+setInterval(createLeaf,400);
+
+/* BURBUJAS */
+function createBubble(){
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
+  bubble.style.left=Math.random()*window.innerWidth+"px";
+  bubble.style.top="-80px";
+  bubble.style.animation="floatDown "+(7+Math.random()*4)+"s linear forwards";
+
+  bubble.addEventListener("click",explodeBubble);
+  bubble.addEventListener("touchstart",explodeBubble);
+
+  document.body.appendChild(bubble);
+  setTimeout(()=>bubble.remove(),11000);
+}
+
+function explodeBubble(e){
+  const bubble=e.currentTarget;
+  const rect=bubble.getBoundingClientRect();
+
+  const explosion=document.createElement("div");
+  explosion.className="explosion";
+  explosion.style.left=rect.left+"px";
+  explosion.style.top=rect.top+"px";
+  document.body.appendChild(explosion);
+
+  showPhraseAndImage();
+
+  bubble.remove();
+  setTimeout(()=>explosion.remove(),400);
+}
+
+setInterval(createBubble,1200);
+
+function showPhraseAndImage(){
+
+  const p=document.createElement("div");
+  p.className="phrase";
+  p.innerText=phrases[Math.floor(Math.random()*phrases.length)];
+  p.style.color=`hsl(${Math.random()*360},85%,75%)`;
+  document.body.appendChild(p);
+
+  const img=document.createElement("img");
+  img.src=images[Math.floor(Math.random()*images.length)];
+  img.className="pop-image";
+  document.body.appendChild(img);
+
+  setTimeout(()=>{
+    p.remove();
+    img.remove();
+  },3500);
+}
+
+</script>
+
+</body>
+</html>
